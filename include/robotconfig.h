@@ -6,11 +6,13 @@ extern pros::Controller master;
 extern pros::MotorGroup left_mg;
 extern pros::MotorGroup right_mg;
 
-extern pros::Motor intake;
+//extern pros::Motor intake;
 
 extern pros::MotorGroup lift;
+extern pros::Motor toggle;
 
-extern pros::adi::DigitalOut claw_clamp;
-extern pros::adi::DigitalOut claw; // to lift up the claw thingy
+extern pros::adi::DigitalOut claw;
 
 extern pros::Imu imu;
+extern pros::Rotation rotation_sensor;
+extern pros::Rotation rotation_sensor2;
