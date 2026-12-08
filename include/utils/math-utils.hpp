@@ -166,7 +166,11 @@ inline double rpmToInchesPerSec(double rpm) {
 inline double percentToMillivolts(double percent) {
   return clamp(percent, -100.0, 100.0) * 120.0;
 }
- 
+
+ inline double voltsToMillivolts(double volts) {
+  return clamp(volts, -12.0, 12.0) * 1000.0;
+}
+
 // Joystick (-127..127) -> millivolts for move_voltage.
 inline double joystickToMillivolts(double stick) {
   return clamp(stick, -127.0, 127.0) * (12000.0 / 127.0);

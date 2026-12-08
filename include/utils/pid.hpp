@@ -8,7 +8,7 @@ namespace utils {
         double kI = 0.0;
         double kD = 0.0;
 
-        /* double integralZone = 0.0;
+        double integralZone = 0.0;
         double maxIntegral = 0.0; //max |I value| in volts to prevent windup
         double outputMax = 12.0; //volts */
 
