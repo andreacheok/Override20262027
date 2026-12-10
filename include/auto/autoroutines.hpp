@@ -6,3 +6,5 @@ void blue_left();
 void blue_right();
 void skills();
 void quick_skills();
+void tuning();
+void imuTest();

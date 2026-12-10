@@ -9,7 +9,13 @@
 void initialize() {
 	autoselector::init();
 	imu.reset(true);
+	imu.set_heading(0);
 	claw.set_value(true);
+	left_mg.set_encoder_units_all(pros::E_MOTOR_ENCODER_DEGREES);
+	right_mg.set_encoder_units_all(pros::E_MOTOR_ENCODER_DEGREES);
+
+  	left_mg.set_brake_mode_all(pros::MotorBrake::hold);
+  	right_mg.set_brake_mode_all(pros::MotorBrake::hold);
 }
 
 void disabled() {}
@@ -41,7 +47,7 @@ void competition_initialize() {}
 } */
 
 void autonomous() {
-	/* driveForwardBack();
+	tuning();	/* driveForwardBack();
 		 witch (autoselector::get()) {
 		case autoselector::Routine::red_left:     break;  // TODO: call your routine
 		case autoselector::Routine::red_right:    break;
@@ -51,7 +57,6 @@ void autonomous() {
 		case autoselector::Routine::quick_skills: break;
 		*/
 	}
-
 
 void opcontrol() {
 	left_mg.set_brake_mode_all(pros::MotorBrake::brake);

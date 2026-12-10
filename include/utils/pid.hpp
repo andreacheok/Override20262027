@@ -11,7 +11,7 @@ namespace utils {
         double integralZone = 0.0;
         double maxIntegral = 0.0; //max |I value| in volts to prevent windup
         double outputMax = 12.0; //volts */
-
+        double minOutput = 0.0; //volts, to overcome static friction
         double exitTolerance = 0.5; //acceptabl error in deg or inches
         uint32_t settleTimeMs = 100; //stay in tolerance for this long
         uint32_t timeoutMs = 3000; 
@@ -21,7 +21,8 @@ namespace utils {
         public:
             explicit PID(const PIDConfig& cfg);
             void reset(); //clears stored mem of integral/etc.
-            double calculate(double error);
+            double calculate(double error); //returns voltage to command, given the current error
+            double calculate(double error, double errorRate);
             bool isSettled() const;
             bool isTimedOut() const;
             bool isDone() const {return isSettled() || isTimedOut();} // || means or
