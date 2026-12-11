@@ -4,6 +4,7 @@
 #include "robotconfig.h"
 #include "utils/math-utils.hpp"
 #include "utils/pid.hpp"
+#include "auto/lift.h" 
 
 
 void initialize() {
@@ -16,6 +17,8 @@ void initialize() {
 
   	left_mg.set_brake_mode_all(pros::MotorBrake::hold);
   	right_mg.set_brake_mode_all(pros::MotorBrake::hold);
+
+	lift_ctl::init();
 }
 
 void disabled() {}
@@ -47,7 +50,8 @@ void competition_initialize() {}
 } */
 
 void autonomous() {
-	tuning();	/* driveForwardBack();
+	tuning();
+	/*tuning();	/* driveForwardBack();
 		 witch (autoselector::get()) {
 		case autoselector::Routine::red_left:     break;  // TODO: call your routine
 		case autoselector::Routine::red_right:    break;

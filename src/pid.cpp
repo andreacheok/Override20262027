@@ -15,14 +15,11 @@ void PID::reset() {
     startTimeMs_ = lastTimeMs_ = pros::millis();
 }
 
-// NEW: OLD ONE-ARGUMENT VERSION NOW FORWARDS TO THE TWO-ARGUMENT VERSION (NAN = "NO MEASURED RATE, DIFFERENCE THE ERROR AS BEFORE")
 double PID::calculate(double error){
     return calculate(error, NAN);
 }
 
-// CHANGED: THIS WAS "double PID::calculate(double error){", NOW ALSO TAKES errorRate (UNITS PER SECOND)
 double PID::calculate(double error, double errorRate){
-    // NEW: IF THE SENSOR GAVE A BAD READING (NAN OR INFINITY), COMMAND NOTHING INSTEAD OF A GARBAGE VOLTAGE
     if (!std::isfinite(error)) return 0.0;
 
     uint32_t now = pros::millis();
@@ -43,15 +40,14 @@ double PID::calculate(double error, double errorRate){
         integral_=mathutil::clamp(integral_, -lim, lim); //prevent windup
     }
 //derivative
-    // CHANGED: USE THE MEASURED RATE (E.G. FROM THE GYRO) WHEN ONE IS PROVIDED, OTHERWISE DO EXACTLY WHAT THE OLD LINE DID
     double derivative;
     if (std::isfinite(errorRate)) derivative = errorRate;
-    else derivative = firstRun_ ? 0.0 : (error - prevError_) / dt; //one line if/else statement, if first run, derivative is 0, else compute derivative
+    else derivative = firstRun_ ? 0.0 : (error - prevError_) / dt; //one line if/else statement
     //how fast error is shrinking; on first error their is no previous error, so we use 0 to avoid a big false spike
     firstRun_= false;
     prevError_ = error;
 //when to settle
-    if (mathutil::withinTolerance(error, 0.0, cfg_.exitTolerance)) { //is the error within a tolerance of 0.0? if so, we are in tolerance
+    if (mathutil::withinTolerance(error, 0.0, cfg_.exitTolerance)) { //is the error within a tolerance of 0.0? if so we are in tolerance
         if (!inTolerance_) {inTolerance_ = true; toleranceSinceMs_ = now;}
     } else {
         inTolerance_ = false;

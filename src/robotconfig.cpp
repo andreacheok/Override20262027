@@ -12,3 +12,4 @@ pros::Motor toggle({21}, pros::MotorGears::green);
 //pros::adi::DigitalOut claw_clamp({'A', true} );
 pros::adi::DigitalOut claw('A', true); // {smart_port, adi_port}  //false = open, true = closed
 pros::Rotation rotation_sensor({6});
+pros::Rotation rotation_sensor2({16});

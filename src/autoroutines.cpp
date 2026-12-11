@@ -32,7 +32,10 @@ void skills(){
 }
 
 void tuning(){
-    turnToHeading(90);
+    /*turnToHeading(90); //heading is from its orginial position
+    pros::delay(1000);
+    turnToHeading(-90);*/
+    driveDistance(24);
     pros::delay(1000);
 }
 
@@ -57,4 +60,17 @@ void imuTest() {
     pros::delay(100);
   }
   printf("IMU TEST DONE\n");
+}
+
+void driveEncoderTest() {
+    left_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);   // SO YOU CAN PUSH IT
+    right_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
+    left_mg.tare_position();
+    right_mg.tare_position();
+    for (int i = 0; i < 75; i++) {   // ABOUT 15 SECONDS
+        printf("dist: %.2f in\n", drivePositionIn());
+        pros::delay(200);
+    }
+    auto g = left_mg.get_gearing_all();
+    printf("gearset: %d (expect 2 = blue)\n", (int)g[0]);   // CHECKS THE GEARSET THE CODE THINKS THE MOTORS HAVE
 }
