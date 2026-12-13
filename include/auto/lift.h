@@ -47,12 +47,13 @@ namespace lift_ctl {
 
 // ---- EDIT THESE after measuring on your robot ----
 constexpr double MIN_HEIGHT = 0.0;     // bottom limit (motor degrees)
-constexpr double MAX_HEIGHT = 1000.0;  // top limit - a bit below the real top
+constexpr double MAX_HEIGHT = 4000.0;  // CHANGED: WAS 1000. EVERY TARGET WAS BEING CLAMPED TO THIS. KEEP IT ABOVE YOUR HIGHEST TARGET BUT BELOW THE REAL TOP
 
 constexpr double BOTTOM   = 0.0;
-constexpr double LOW_POS  = 300.0;
-constexpr double MID_POS  = 600.0;
-constexpr double HIGH_POS = 950.0;
+constexpr double SCORE_POS  = 800.0;
+constexpr double STACK2_POS  = 1200.0;
+constexpr double STACK3_POS = 2000.0;
+constexpr double HIGH_POS = 3000.0;    // CHANGED: WAS 8000 (UNREACHABLE BEFORE BECAUSE OF THE CLAMP, SO 3000 WAS NEVER ACTUALLY TESTED)
 // ---------------------------------------------------
 
 // Call once from initialize(). Lift must be fully down when the program starts

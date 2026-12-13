@@ -10,6 +10,6 @@ pros::MotorGroup left_mg({14, 20, 19}, pros::MotorGears::blue); //* 14 back, 20 
 pros::MotorGroup lift({-8, 7}, pros::MotorGears::green); 
 pros::Motor toggle({21}, pros::MotorGears::green); 
 //pros::adi::DigitalOut claw_clamp({'A', true} );
-pros::adi::DigitalOut claw('A', true); // {smart_port, adi_port}  //false = open, true = closed
+pros::adi::DigitalOut claw('B', true); // {smart_port, adi_port}  //false = open, true = closed
 pros::Rotation rotation_sensor({6});
 pros::Rotation rotation_sensor2({16});

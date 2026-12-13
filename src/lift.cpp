@@ -123,8 +123,8 @@ extern pros::MotorGroup lift;
 namespace lift_ctl {
 
 // ================= EDIT THESE =================
-static constexpr int UP_RPM   = 100;  // max speed going up   (<= your cartridge's rpm: 100 red / 200 green / 600 blue)
-static constexpr int DOWN_RPM = 60;   // gentler going down, protects chain/stages
+static constexpr int UP_RPM   = 200;  // max speed going up   (<= your cartridge's rpm: 100 red / 200 green / 600 blue)
+static constexpr int DOWN_RPM = 100;   // gentler going down, protects chain/stages
 // ===============================================
 
 static double g_target = 0.0;
@@ -138,6 +138,8 @@ void init() {
 
 void set_target(double degrees) {
   g_target = std::clamp(degrees, MIN_HEIGHT, MAX_HEIGHT);
+  // NEW: PRINT A WARNING WHEN A TARGET IS CAPPED, SO A BAD LIMIT CAN'T HIDE AGAIN
+  if (g_target != degrees) printf("lift_ctl: target %.0f clamped to %.0f\n", degrees, g_target);
   int rpm = (g_target < height()) ? DOWN_RPM : UP_RPM;
   lift.move_absolute(g_target, rpm);
 }
@@ -154,10 +156,33 @@ bool settled(double tolerance) {
 }
 
 bool wait_until_settled(int timeout_ms, double tolerance) {
+  // NEW: EXTEND THE TIMEOUT IF THE MOVE PHYSICALLY CAN'T FINISH IN THE TIME GIVEN
+  // (200 RPM = 1200 DEG/S, 100 RPM = 600 DEG/S, +30% MARGIN +300 MS)
+  double dist = std::fabs(g_target - height());
+  int rpm = (g_target < height()) ? DOWN_RPM : UP_RPM;
+  int needed = static_cast<int>(dist / (rpm * 6.0) * 1000.0 * 1.3) + 300;
+  if (timeout_ms < needed) timeout_ms = needed;
+
   int waited = 0;
+  double lastPos = height();   // NEW
+  int stillMs = 0;             // NEW
   while (!settled(tolerance) && waited < timeout_ms) {
     pros::delay(10);
     waited += 10;
+
+    // NEW: STALL PROTECTION. IF THE LIFT HASN'T MOVED FOR 0.4 S BEFORE REACHING ITS TARGET
+    // (HARD STOP, JAM), HOLD WHERE IT IS INSTEAD OF PUSHING AGAINST IT, AND PRINT THE POSITION
+    if (waited % 100 == 0) {
+      double pos = height();
+      stillMs = (std::fabs(pos - lastPos) < 2.0) ? stillMs + 100 : 0;
+      lastPos = pos;
+      if (waited > 500 && stillMs >= 400) {
+        printf("lift_ctl: stalled at %.0f (target was %.0f)\n", pos, g_target);
+        g_target = pos;
+        lift.move_absolute(g_target, UP_RPM);
+        return false;
+      }
+    }
   }
   return settled(tolerance);
 }

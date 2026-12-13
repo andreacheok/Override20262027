@@ -8,6 +8,7 @@
 
 
 void initialize() {
+	pros::lcd::initialize();
 	autoselector::init();
 	imu.reset(true);
 	imu.set_heading(0);
@@ -25,7 +26,7 @@ void disabled() {}
 
 void competition_initialize() {}
 
-/*void driveForwardBack() {
+void driveForwardBack() {
 	left_mg.set_brake_mode_all(pros::MotorBrake::brake);
 	right_mg.set_brake_mode_all(pros::MotorBrake::brake);
 
@@ -47,12 +48,16 @@ void competition_initialize() {}
  
 	left_mg.brake();
 	right_mg.brake(); 
-} */
+} 
 
 void autonomous() {
-	tuning();
-	/*tuning();	/* driveForwardBack();
-		 witch (autoselector::get()) {
+
+	//tuning(); 
+	//hardcoded_skills();
+	hardcoded_redleft();
+	//blue_right();
+	//driveForwardBack();
+		 /*witch (autoselector::get()) {
 		case autoselector::Routine::red_left:     break;  // TODO: call your routine
 		case autoselector::Routine::red_right:    break;
 		case autoselector::Routine::blue_left:    break;
@@ -63,6 +68,8 @@ void autonomous() {
 	}
 
 void opcontrol() {
+	pros::lcd::print(0, "lift: %.0f", lift_ctl::height());
+
 	left_mg.set_brake_mode_all(pros::MotorBrake::brake);
 	right_mg.set_brake_mode_all(pros::MotorBrake::brake);
 

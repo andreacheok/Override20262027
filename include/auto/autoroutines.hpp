@@ -9,3 +9,5 @@ void quick_skills();
 void tuning();
 void imuTest();
 void driveEncoderTest();
+void hardcoded_redleft();
+void hardcoded_skills();
